@@ -1,0 +1,157 @@
+:root {
+    --primary: #007bff;
+    --primary-dark: #0056b3;
+    --background: #f5f7fb;
+    --text: #333333;
+    --card-bg: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+.container {
+    max-width: 960px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    margin-bottom: 10px;
+    color: var(--primary);
+}
+
+header p {
+    margin: 0;
+    font-size: 1.05rem;
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: 10px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+    padding: 24px;
+    margin-bottom: 25px;
+}
+
+.card h2 {
+    margin-top: 0;
+    color: var(--primary);
+}
+
+.instructions {
+    margin-top: 0;
+    color: #666666;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+label {
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+input[type="file"] {
+    padding: 10px;
+    border: 1px solid #d0d7e2;
+    border-radius: 6px;
+    background: #fafbff;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background: var(--primary-dark);
+}
+
+.flashes {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0;
+}
+
+.flashes li {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+    border-radius: 6px;
+    padding: 12px;
+    margin-bottom: 8px;
+}
+
+.loading {
+    margin-top: 20px;
+    padding: 15px;
+    text-align: center;
+    background: #fef9e7;
+    border: 1px solid #f9e79f;
+    border-radius: 6px;
+    color: #d35400;
+    font-weight: 600;
+}
+
+.hidden {
+    display: none;
+}
+
+.uploaded-image-preview {
+    width: 100%;
+    max-width: 480px;
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+    display: block;
+    margin: 0 auto;
+}
+
+.result .response-content {
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 1rem;
+}
+
+.result .response-content h3 {
+    margin-top: 20px;
+    color: var(--primary-dark);
+}
+
+.result .response-content ul {
+    padding-left: 20px;
+    margin: 10px 0;
+}
+
+@media (max-width: 640px) {
+    .container {
+        margin: 20px auto;
+    }
+
+    .card {
+        padding: 20px;
+    }
+}

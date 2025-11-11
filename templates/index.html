@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Nutrition Coach</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AI Nutrition Coach</h1>
+            <p>Upload a meal photo to estimate calories, macronutrients, and receive tailored recommendations.</p>
+        </header>
+
+        <section class="card">
+            <h2>Upload Your Meal</h2>
+            <p class="instructions">Supported formats: JPG, JPEG, PNG, GIF, WEBP (max 5&nbsp;MB).</p>
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    <ul class="flashes">
+                        {% for message in messages %}
+                            <li>{{ message }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            {% endwith %}
+
+            <form id="analysis-form" action="{{ url_for('analyze') }}" method="post" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="image">Meal image</label>
+                    <input type="file" id="image" name="image" accept="image/*" required>
+                </div>
+                <button type="submit" class="btn-primary">Analyze Meal</button>
+            </form>
+            <div id="loading" class="loading hidden">Analyzing meal with GPT-4o mini…</div>
+        </section>
+
+        {% if image_preview %}
+        <section class="card">
+            <h2>Uploaded Image</h2>
+            <img src="{{ image_preview }}" alt="Uploaded meal" class="uploaded-image-preview">
+        </section>
+        {% endif %}
+
+        {% if analysis %}
+        <section class="card result">
+            <h2>Nutrition Summary</h2>
+            <div class="response-content">{{ analysis | replace('\n', '<br>') | safe }}</div>
+        </section>
+        {% endif %}
+    </div>
+
+    <script>
+        const form = document.getElementById('analysis-form');
+        const loading = document.getElementById('loading');
+
+        if (form && loading) {
+            form.addEventListener('submit', () => {
+                loading.classList.remove('hidden');
+            });
+        }
+    </script>
+</body>
+</html>
